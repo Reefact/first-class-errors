@@ -22,7 +22,7 @@ internal sealed class InitSettings : ConfigScopedSettings {
 /// </summary>
 internal sealed class InitCommand : Command<InitSettings> {
 
-    protected override int Execute(CommandContext context, InitSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, InitSettings settings, CancellationToken cancellationToken) {
         string path = ConfigurationStore.Resolve(settings.ConfigPath);
 
         if (ConfigurationStore.Exists(path) && !settings.Force) {

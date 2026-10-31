@@ -73,7 +73,7 @@ internal sealed class CatalogDiffCommand : Command<CatalogDiffSettings> {
 
     #endregion
 
-    protected override int Execute(CommandContext context, CatalogDiffSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, CatalogDiffSettings settings, CancellationToken cancellationToken) {
         // The command body uses no CommandContext state, so it lives in a context-free seam that tests drive directly.
         return Run(settings, cancellationToken);
     }

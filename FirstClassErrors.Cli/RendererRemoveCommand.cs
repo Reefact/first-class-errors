@@ -12,7 +12,7 @@ namespace FirstClassErrors.Cli;
 /// </summary>
 internal sealed class RendererRemoveCommand : Command<RendererReferenceSettings> {
 
-    protected override int Execute(CommandContext context, RendererReferenceSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, RendererReferenceSettings settings, CancellationToken cancellationToken) {
         string path = ConfigurationStore.Resolve(settings.ConfigPath);
 
         if (!ConfigurationStore.Exists(path)) {

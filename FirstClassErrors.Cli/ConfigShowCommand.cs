@@ -9,7 +9,7 @@ namespace FirstClassErrors.Cli;
 /// <summary>Prints the current configuration file, or notes its absence.</summary>
 internal sealed class ConfigShowCommand : Command<ConfigScopedSettings> {
 
-    protected override int Execute(CommandContext context, ConfigScopedSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, ConfigScopedSettings settings, CancellationToken cancellationToken) {
         string path = ConfigurationStore.Resolve(settings.ConfigPath);
 
         if (!ConfigurationStore.Exists(path)) {
