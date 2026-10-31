@@ -21,7 +21,7 @@ internal sealed class RendererListCommand : Command<ConfigScopedSettings> {
                      Justification =
                          "Each configured library is inspected by loading it from its file path; Assembly.Load resolves by " +
                          "name, not path. LoadFrom is deliberate — it probes the library's own directory for its dependencies.")]
-    protected override int Execute(CommandContext context, ConfigScopedSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, ConfigScopedSettings settings, CancellationToken cancellationToken) {
         Console.Out.WriteLine("Built-in formats:");
         foreach (string format in RendererCatalog.BuiltInFormats) {
             Console.Out.WriteLine($"  - {format}");

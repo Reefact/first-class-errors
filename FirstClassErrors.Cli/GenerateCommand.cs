@@ -46,7 +46,7 @@ internal sealed class GenerateCommand : Command<GenerateSettings> {
 
     #endregion
 
-    protected override int Execute(CommandContext context, GenerateSettings settings, CancellationToken cancellationToken) {
+    public override int Execute(CommandContext context, GenerateSettings settings, CancellationToken cancellationToken) {
         // The command body uses no CommandContext state, so it lives in a context-free seam that tests can drive
         // directly (they need only build a GenerateSettings, not a Spectre CommandContext).
         return Run(settings, cancellationToken);
